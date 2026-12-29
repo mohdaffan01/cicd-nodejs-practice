@@ -1,0 +1,12 @@
+name: Remote Ubuntu
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ubuntu:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Start SSH session
+        uses: mxschmitt/action-tmate@v3
