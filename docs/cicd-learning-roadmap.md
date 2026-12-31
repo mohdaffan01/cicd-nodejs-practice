@@ -18,18 +18,18 @@
 - [x] `${{ secrets.* }}` vs `${{ vars.* }}`
 - [x] Job dependencies (`needs:`) and conditions (`if:`)
 
-## 4. Docker & GHCR
-- [ ] `Dockerfile` + `.dockerignore` for Node.js
-- [ ] Build & push image to `ghcr.io` via GitHub Actions
-
-## 5. Jenkins & Debian Deployment (VM Ready)
+## 4. Auto-Deploy to Debian VM (Next)
 - [x] Debian 13 VM (SSH on-demand, 1.6 GiB swap, Node.js 22 installed)
 - [x] Manual deploy & verify on Debian VM (`http://192.168.56.101:3000/`)
-- [ ] `Jenkinsfile` pipeline + SSH deploy + Nginx reverse proxy + health check
+- [ ] Auto-pull & deploy on `push` to `main` (Self-hosted runner / Jenkins + systemd service + Nginx reverse proxy + health check)
+
+## 5. Docker & GHCR
+- [ ] `Dockerfile` + `.dockerignore` for Node.js
+- [ ] Build & push image to `ghcr.io` via GitHub Actions
 
 ## Progress Log
 | Date | Done | Next |
 | --- | --- | --- |
 | 2026-12-29 | `remote.yml`, `.claude/`, `Co-Authored-By` | Docs setup |
 | 2026-12-30 | `docs/` + concise CI/CD roadmap + Debian VM setup | SSH + Node.js app |
-| 2026-12-31 | Debian SSH auto-start, ESM Express server, `node --test` (2/2 pass), manual VM deploy verified (`http://192.168.56.101:3000/`), `ci.yml` + PR failure debugged, npm cache + artifacts + multi-job + `secrets` vs `vars` | Docker & GHCR (`Section 4`) |
+| 2026-12-31 | Debian SSH auto-start, ESM Express server, `node --test` (2/2 pass), manual VM deploy verified (`http://192.168.56.101:3000/`), `ci.yml` + PR failure debugged, npm cache + artifacts + multi-job + `secrets` vs `vars` | Auto-deploy to Debian VM (`Section 4`) |
