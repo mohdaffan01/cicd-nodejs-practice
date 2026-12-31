@@ -14,3 +14,10 @@ A brief overview of the current CI/CD & Debian server setup progress.
 - Created `src/server.js` with `GET /` and `GET /health` endpoints.
 - Added `.gitignore` (`node_modules/`, `.env`, `*.log`).
 - Added `test/server.test.js` using `node:test` and `node:assert/strict` and verified `npm test` passes (`2/2`).
+
+## 3. Manual Deployment on Debian VM (Completed)
+- Installed `git`, `curl`, and Node.js 22 on Debian (`setup_22.x`).
+- Cloned `cicd-nodejs-practice` and pulled `main`.
+- Ran manual workflow on the VM:
+  - `npm ci` → `npm test` → `npm start`
+- Verified the running server at `http://192.168.56.101:3000/` and `GET /health` (using VM IP `192.168.56.101` for direct host-to-VM access).

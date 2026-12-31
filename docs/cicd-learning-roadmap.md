@@ -5,12 +5,12 @@
 
 ## 1. GitHub Actions Basics
 - [x] Repo + `.github/workflows/remote.yml` (`workflow_dispatch`)
-- [ ] YAML structure (`name`, `on`, `jobs`, `runs-on`, `steps`)
-- [ ] Triggers (`push`, `pull_request`) + `actions/checkout@v4`
+- [x] YAML structure (`name`, `on`, `jobs`, `runs-on`, `steps`)
+- [x] Triggers (`push`, `pull_request`) + `actions/checkout@v4`
 
 ## 2. Node.js CI Pipeline
 - [x] Minimal Node.js app (`package.json`, `src/server.js`, `test/server.test.js`)
-- [ ] `actions/setup-node@v4`, `npm ci`, `npm test` on every push/PR
+- [x] `actions/setup-node@v4`, `npm ci`, `npm test` on every push/PR
 - [ ] Debug an intentional pipeline failure
 
 ## 3. Caching, Secrets & Multi-Job
@@ -23,7 +23,8 @@
 - [ ] Build & push image to `ghcr.io` via GitHub Actions
 
 ## 5. Jenkins & Debian Deployment (VM Ready)
-- [x] Debian 13 VM (NAT port forwarding `22->22`, 1.6 GiB swap, on-demand SSH)
+- [x] Debian 13 VM (SSH on-demand, 1.6 GiB swap, Node.js 22 installed)
+- [x] Manual deploy & verify on Debian VM (`http://192.168.56.101:3000/`)
 - [ ] `Jenkinsfile` pipeline + SSH deploy + Nginx reverse proxy + health check
 
 ## Progress Log
@@ -31,4 +32,4 @@
 | --- | --- | --- |
 | 2026-12-29 | `remote.yml`, `.claude/`, `Co-Authored-By` | Docs setup |
 | 2026-12-30 | `docs/` + concise CI/CD roadmap + Debian VM setup | SSH + Node.js app |
-| 2026-12-31 | Debian SSH auto-start, ESM Express server, `node --test` (2/2 pass) | GitHub Actions CI (`ci.yml`) |
+| 2026-12-31 | Debian SSH auto-start, ESM Express server, `node --test` (2/2 pass), manual VM deploy verified (`http://192.168.56.101:3000/`), `ci.yml` added | Push & verify `ci.yml` on GitHub Actions |
