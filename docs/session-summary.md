@@ -21,3 +21,8 @@ A brief overview of the current CI/CD & Debian server setup progress.
 - Ran manual workflow on the VM:
   - `npm ci` → `npm test` → `npm start`
 - Verified the running server at `http://192.168.56.101:3000/` and `GET /health` (using VM IP `192.168.56.101` for direct host-to-VM access).
+
+## 4. GitHub Actions CI, Debugging & Caching (Completed)
+- Added `.github/workflows/ci.yml` (`Node.js CI`) triggered on `push` and `pull_request` to `main` (`actions/checkout@v4`, `actions/setup-node@v4` with Node 22 + `cache: 'npm'`, `npm ci`, `npm test`).
+- Practiced intentional CI failure debugging on branch `test/ci-failure` via PR: inspected the failed `AssertionError` in GitHub Actions logs, fixed `test/server.test.js`, and verified the check turned green.
+- Added `actions/upload-artifact@v4` (`test-results` + `app-bundle`), a `package` job (`needs: test`, `if: success() && github.event_name == 'push'`), and covered `${{ secrets.* }}` vs `${{ vars.* }}`.
