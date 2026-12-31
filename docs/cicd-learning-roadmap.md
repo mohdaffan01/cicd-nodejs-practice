@@ -11,7 +11,7 @@
 ## 2. Node.js CI Pipeline
 - [x] Minimal Node.js app (`package.json`, `src/server.js`, `test/server.test.js`)
 - [x] `actions/setup-node@v4`, `npm ci`, `npm test` on every push/PR
-- [ ] Debug an intentional pipeline failure
+- [x] Debug an intentional pipeline failure
 
 ## 3. Caching, Secrets & Multi-Job
 - [ ] `npm` dependency cache + `upload-artifact`
@@ -32,4 +32,4 @@
 | --- | --- | --- |
 | 2026-12-29 | `remote.yml`, `.claude/`, `Co-Authored-By` | Docs setup |
 | 2026-12-30 | `docs/` + concise CI/CD roadmap + Debian VM setup | SSH + Node.js app |
-| 2026-12-31 | Debian SSH auto-start, ESM Express server, `node --test` (2/2 pass), manual VM deploy verified (`http://192.168.56.101:3000/`), `ci.yml` added | Push & verify `ci.yml` on GitHub Actions |
+| 2026-12-31 | Debian SSH auto-start, ESM Express server, `node --test` (2/2 pass), manual VM deploy verified (`http://192.168.56.101:3000/`), `ci.yml` + PR failure debugged | Caching, artifacts & multi-job (`Section 3`) |
