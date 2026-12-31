@@ -1,0 +1,34 @@
+# CI/CD Learning Roadmap
+
+**Approach:** One concept at a time → Basics + example → Hands-on → Verify → Debug failures.  
+**Target Stack:** GitHub Actions, Node.js, Jenkins, Docker, GHCR, Debian 13 (VirtualBox, 3 GB RAM, NAT), SSH & Nginx.
+
+## 1. GitHub Actions Basics
+- [x] Repo + `.github/workflows/remote.yml` (`workflow_dispatch`)
+- [ ] YAML structure (`name`, `on`, `jobs`, `runs-on`, `steps`)
+- [ ] Triggers (`push`, `pull_request`) + `actions/checkout@v4`
+
+## 2. Node.js CI Pipeline
+- [x] Minimal Node.js app (`package.json`, `src/server.js`, `test/server.test.js`)
+- [ ] `actions/setup-node@v4`, `npm ci`, `npm test` on every push/PR
+- [ ] Debug an intentional pipeline failure
+
+## 3. Caching, Secrets & Multi-Job
+- [ ] `npm` dependency cache + `upload-artifact`
+- [ ] `${{ secrets.* }}` vs `${{ vars.* }}`
+- [ ] Job dependencies (`needs:`) and conditions (`if:`)
+
+## 4. Docker & GHCR
+- [ ] `Dockerfile` + `.dockerignore` for Node.js
+- [ ] Build & push image to `ghcr.io` via GitHub Actions
+
+## 5. Jenkins & Debian Deployment (VM Ready)
+- [x] Debian 13 VM (NAT port forwarding `22->22`, 1.6 GiB swap, on-demand SSH)
+- [ ] `Jenkinsfile` pipeline + SSH deploy + Nginx reverse proxy + health check
+
+## Progress Log
+| Date | Done | Next |
+| --- | --- | --- |
+| 2026-12-29 | `remote.yml`, `.claude/`, `Co-Authored-By` | Docs setup |
+| 2026-12-30 | `docs/` + concise CI/CD roadmap + Debian VM setup | SSH + Node.js app |
+| 2026-12-31 | Debian SSH auto-start, ESM Express server, `node --test` (2/2 pass) | GitHub Actions CI (`ci.yml`) |

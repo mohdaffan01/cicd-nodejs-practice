@@ -1,0 +1,28 @@
+{
+  "name": "project1",
+  "version": "1.0.0",
+  "description": "ci cd practice",
+  "main": "src/server.js",
+  "type": "module",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohdaffan01/cicd-nodejs-practice.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mohdaffan01/cicd-nodejs-practice/issues"
+  },
+  "homepage": "https://github.com/mohdaffan01/cicd-nodejs-practice#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
