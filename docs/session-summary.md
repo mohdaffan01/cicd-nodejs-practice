@@ -26,3 +26,9 @@ A brief overview of the current CI/CD & Debian server setup progress.
 - Added `.github/workflows/ci.yml` (`Node.js CI`) triggered on `push` and `pull_request` to `main` (`actions/checkout@v4`, `actions/setup-node@v4` with Node 22 + `cache: 'npm'`, `npm ci`, `npm test`).
 - Practiced intentional CI failure debugging on branch `test/ci-failure` via PR: inspected the failed `AssertionError` in GitHub Actions logs, fixed `test/server.test.js`, and verified the check turned green.
 - Added `actions/upload-artifact@v4` (`test-results` + `app-bundle`), a `package` job (`needs: test`, `if: success() && github.event_name == 'push'`), and covered `${{ secrets.* }}` vs `${{ vars.* }}`.
+
+## 5. Automated SSH Deployment to Debian VM (Completed)
+- Configured `cicd-app.service` (`systemd`) on Debian VM with passwordless `systemctl restart cicd-app` for `mohdaffan`.
+- Configured dedicated SSH deploy key (`~/.ssh/github_deploy`) and Tailscale mesh (`TS_AUTHKEY`) so GitHub Actions (`ubuntu-latest`) can SSH into the local VM like a cloud VM.
+- Added `deploy` job (`tailscale/github-action@v3` + `appleboy/ssh-action@v1`) in `.github/workflows/ci.yml` using `VM_HOST`, `VM_USER`, `VM_SSH_KEY`, and `TS_AUTHKEY` secrets.
+- Added `GET /deploy-check` endpoint (`test/server.test.js` `3/3` pass) and verified end-to-end auto-deploy on `http://192.168.56.101:3000/deploy-check`.

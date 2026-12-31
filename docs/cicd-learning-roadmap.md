@@ -32,4 +32,4 @@
 | --- | --- | --- |
 | 2026-12-29 | `remote.yml`, `.claude/`, `Co-Authored-By` | Docs setup |
 | 2026-12-30 | `docs/` + concise CI/CD roadmap + Debian VM setup | SSH + Node.js app |
-| 2026-12-31 | Debian SSH auto-start, ESM Express server, `node --test` (2/2 pass), manual VM deploy verified (`http://192.168.56.101:3000/`), `ci.yml` + PR failure debugged, npm cache + artifacts + multi-job + `secrets` vs `vars` | Auto-deploy to Debian VM (`Section 4`) |
+| 2026-12-31 | Debian SSH auto-start, ESM Express server, `node --test` (3/3 pass), `ci.yml` (cache, artifacts, multi-job), automated SSH deploy via Tailscale + `systemd` verified (`/deploy-check`) | Nginx reverse proxy or Docker & GHCR (`Section 5`) |
