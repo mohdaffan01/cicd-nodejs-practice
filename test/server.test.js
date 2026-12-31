@@ -29,7 +29,7 @@ test('GET /health returns ok status', async () => {
     const res = await fetch(`${baseUrl}/health`);
     assert.equal(res.status, 200);
     const body = await res.json();
-    assert.deepEqual(body, { status: 'broken' });
+    assert.deepEqual(body, { status: 'ok' });
   } finally {
     server.close();
   }
