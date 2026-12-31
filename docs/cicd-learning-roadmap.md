@@ -21,7 +21,7 @@
 ## 4. Auto-Deploy to Debian VM (Next)
 - [x] Debian 13 VM (SSH on-demand, 1.6 GiB swap, Node.js 22 installed)
 - [x] Manual deploy & verify on Debian VM (`http://192.168.56.101:3000/`)
-- [ ] Auto-pull & deploy on `push` to `main` (Self-hosted runner / Jenkins + systemd service + Nginx reverse proxy + health check)
+- [x] Auto-pull & deploy on `push` to `main` (GitHub Actions SSH deploy via Tailscale + `systemd` service + health check)
 
 ## 5. Docker & GHCR
 - [ ] `Dockerfile` + `.dockerignore` for Node.js

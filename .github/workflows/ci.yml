@@ -52,3 +52,28 @@ jobs:
         with:
           name: app-bundle
           path: app-bundle.tar.gz
+
+  deploy:
+    needs: test
+    if: ${{ success() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v3
+        with:
+          authkey: ${{ secrets.TS_AUTHKEY }}
+
+      - name: Deploy to Debian VM via SSH
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          script: |
+            cd /home/mohdaffan/cicd-nodejs-practice
+            git pull origin main
+            npm ci --omit=dev
+            sudo systemctl restart cicd-app
+            sleep 2
+            curl -fsS http://localhost:3000/health
