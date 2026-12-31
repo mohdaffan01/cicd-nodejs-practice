@@ -14,9 +14,9 @@
 - [ ] Debug an intentional pipeline failure
 
 ## 3. Caching, Secrets & Multi-Job
-- [ ] `npm` dependency cache + `upload-artifact`
+- [x] `npm` dependency cache + `upload-artifact`
 - [ ] `${{ secrets.* }}` vs `${{ vars.* }}`
-- [ ] Job dependencies (`needs:`) and conditions (`if:`)
+- [x] Job dependencies (`needs:`) and conditions (`if:`)
 
 ## 4. Docker & GHCR
 - [ ] `Dockerfile` + `.dockerignore` for Node.js
