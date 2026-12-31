@@ -34,3 +34,16 @@ test('GET /health returns ok status', async () => {
     server.close();
   }
 });
+
+test('GET /deploy-check returns auto-deploy status', async () => {
+  const { server, baseUrl } = await startTestServer();
+  try {
+    const res = await fetch(`${baseUrl}/deploy-check`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.deployed, true);
+    assert.equal(body.version, 'v2');
+  } finally {
+    server.close();
+  }
+});
