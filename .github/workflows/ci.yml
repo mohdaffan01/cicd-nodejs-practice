@@ -54,7 +54,7 @@ jobs:
           path: app-bundle.tar.gz
 
   deploy:
-    needs: test
+    needs: [test, docker]
     if: ${{ success() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
 
@@ -64,17 +64,17 @@ jobs:
         with:
           authkey: ${{ secrets.TS_AUTHKEY }}
 
-      - name: Deploy to Debian VM via SSH
+      - name: Deploy Docker container to Debian VM via SSH
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.VM_HOST }}
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_KEY }}
           script: |
-            cd /home/mohdaffan/cicd-nodejs-practice
-            git pull origin main
-            npm ci --omit=dev
-            sudo systemctl restart cicd-app
+            docker pull ghcr.io/${{ github.repository }}:latest
+            docker stop cicd-app || true
+            docker rm cicd-app || true
+            docker run -d --name cicd-app --restart unless-stopped -p 3000:3000 ghcr.io/${{ github.repository }}:latest
             sleep 2
             curl -fsS http://localhost:3000/health
 

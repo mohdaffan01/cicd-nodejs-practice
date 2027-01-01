@@ -16,10 +16,9 @@
 ## 3. How it works in this project
 1. **`.dockerignore`** skips unnecessary files (`node_modules`, `.git`, `docs`, `test`, `.env`) so the image stays small.
 2. **`Dockerfile`** builds a lightweight `node:22-alpine` image, runs `npm ci --omit=dev`, copies `src/`, and starts the server on port `3000`.
-3. **`.github/workflows/ci.yml` (`docker` job):**
-   - Runs after `test` passes on a push to `main`.
-   - Logs into `ghcr.io` using `${{ secrets.GITHUB_TOKEN }}` (`packages: write` permission).
-   - Builds and pushes `ghcr.io/mohdaffan01/cicd-nodejs-practice:latest` and `:<sha>`.
+3. **`.github/workflows/ci.yml` (`docker` + `deploy` jobs):**
+   - `docker` runs after `test` passes on a push to `main`, logs into `ghcr.io` using `${{ secrets.GITHUB_TOKEN }}`, and pushes `ghcr.io/mohdaffan01/cicd-nodejs-practice:latest` and `:<sha>`.
+   - `deploy` (`needs: [test, docker]`) SSHs into the Debian VM, pulls `:latest` from `ghcr.io`, and restarts the `cicd-app` container on port `3000` (served by Nginx on port `80`).
 
 ### Run the Published Image Anywhere
 ```bash

@@ -37,3 +37,4 @@ A brief overview of the current CI/CD & Debian server setup progress.
 ## 6. Docker & GHCR (Completed)
 - Added `Dockerfile` (`node:22-alpine`, `npm ci --omit=dev`) and `.dockerignore`.
 - Added `docker` job in `.github/workflows/ci.yml` (`docker/login-action@v3` + `docker/build-push-action@v6`) to build and push `:latest` and `:<sha>` images to `ghcr.io` using `GITHUB_TOKEN`.
+- Installed Docker on the Debian VM and updated the `deploy` job (`needs: [test, docker]`) to pull and run the `ghcr.io` container (`cicd-app`) on port `3000` behind Nginx.
