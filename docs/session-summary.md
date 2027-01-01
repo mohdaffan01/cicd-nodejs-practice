@@ -32,3 +32,4 @@ A brief overview of the current CI/CD & Debian server setup progress.
 - Configured dedicated SSH deploy key (`~/.ssh/github_deploy`) and Tailscale mesh (`TS_AUTHKEY`) so GitHub Actions (`ubuntu-latest`) can SSH into the local VM like a cloud VM.
 - Added `deploy` job (`tailscale/github-action@v3` + `appleboy/ssh-action@v1`) in `.github/workflows/ci.yml` using `VM_HOST`, `VM_USER`, `VM_SSH_KEY`, and `TS_AUTHKEY` secrets.
 - Added `GET /deploy-check` endpoint (`test/server.test.js` `3/3` pass) and verified end-to-end auto-deploy on `http://192.168.56.101:3000/deploy-check`.
+- Installed and configured **Nginx** as a reverse proxy (`port 80 -> 127.0.0.1:3000`) so the app is reachable directly at `http://192.168.56.101/` without `:3000`.
